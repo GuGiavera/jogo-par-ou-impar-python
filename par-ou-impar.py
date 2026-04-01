@@ -1,5 +1,13 @@
+import random
+
+modo = input("Escolha o modo (1 - PvP ou 2 - Máquina): ")
+
 jogador1 = input("Jogador 1: ")
-jogador2 = input("Jogador 2: ")
+
+if modo == "1":
+    jogador2 = input("Jogador 2: ")
+else:
+    jogador2 = "Máquina"
 
 pontos1 = 0
 pontos2 = 0 
@@ -15,7 +23,12 @@ while True:
             print("Escolha inválida! Digite 'par' ou 'impar'")
 
     numero1 = int(input(f"{jogador1}, digite um número: "))
-    numero2 = int(input(f"{jogador2}, digite um número: "))
+
+    if modo == "1":
+        numero2 = int(input(f"{jogador2}, digite um número: "))
+    else:
+        numero2 = random.randint(0, 10)
+        print(f"{jogador2} escolheu: {numero2}")
 
     soma = numero1 + numero2
 
@@ -36,5 +49,3 @@ while True:
     continuar = input("Quer continuar? (S ou N): ").lower()
     if continuar == "n":
         break
-    
-
